@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<ScrollPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sv.arrupe.arrupestore.MainController"
+            fitToWidth="true"
+            hbarPolicy="NEVER"
+            vbarPolicy="AS_NEEDED"
+            stylesheets="@style.css"
+            styleClass="scroll-root">
+
+    <content>
+        <VBox spacing="10" alignment="CENTER"
+              styleClass="app">
+
+            <Label text="Tienda de Productos" styleClass="title"/>
+
+            <TextField fx:id="txtNombre" promptText="Nombre" styleClass="field"/>
+            <TextField fx:id="txtPrecio" promptText="Precio" styleClass="field"/>
+            <TextField fx:id="txtStock" promptText="Stock" styleClass="field"/>
+
+            <!-- Box solo para ordenar botones -->
+            <HBox spacing="10" alignment="CENTER" styleClass="actions">
+                <Button text="Agregar" onAction="#agregarProducto" styleClass="btn btn-primary"/>
+                <Button text="Eliminar" onAction="#eliminarProducto" styleClass="btn btn-danger"/>
+                <Button text="Editar" fx:id="btnEditar" onAction="#editarProducto" disable="true"
+                        styleClass="btn btn-warning"/>
+            </HBox>
+
+            <HBox spacing="8" alignment="CENTER" styleClass="search-box">
+                <TextField fx:id="txtBuscar" promptText="Buscar..." styleClass="field search-field"/>
+                <Button text="Buscar" onAction="#Buscar" styleClass="btn btn-ghost"/>
+            </HBox>
+
+            <TableView fx:id="tablaProductos" styleClass="table">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" />
+                    <TableColumn fx:id="colNombre" text="Nombre" />
+                    <TableColumn fx:id="colPrecio" text="Precio" />
+                    <TableColumn fx:id="colStock" text="Stock" />
+                </columns>
+            </TableView>
+
+            <Label text="Resumen de inventario" styleClass="section-title"/>
+
+            <HBox fx:id="boxResumen" spacing="12" alignment="CENTER" styleClass="summary">
+                <Label text="Total unidades:" styleClass="muted"/>
+                <Label fx:id="lblTotalUnidades" text="" styleClass="summary-value"/>
+
+                <Label text="Valor total inventario:" styleClass="muted"/>
+                <Label fx:id="lblValorInventario" text="" styleClass="summary-value"/>
+            </HBox>
+
+        </VBox>
+    </content>
+</ScrollPane>
+
